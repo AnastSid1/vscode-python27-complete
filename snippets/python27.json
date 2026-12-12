@@ -1,0 +1,227 @@
+{
+  "UTF-8 header": {
+    "prefix": [
+      "utf8",
+      "coding"
+    ],
+    "body": [
+      "# -*- coding: utf-8 -*-",
+      "$0"
+    ],
+    "description": "Required in Python 2.7 for Greek / non-ASCII text"
+  },
+  "raw_input": {
+    "prefix": [
+      "raw_input",
+      "rinput"
+    ],
+    "body": [
+      "${1:name} = raw_input(\"${2:Δώσε κείμενο: }\")"
+    ],
+    "description": "Read text from the keyboard (Python 2.7)"
+  },
+  "raw_input int": {
+    "prefix": [
+      "rint",
+      "inputint"
+    ],
+    "body": [
+      "${1:n} = int(raw_input(\"${2:Δώσε αριθμό: }\"))"
+    ],
+    "description": "Read an integer safely"
+  },
+  "xrange loop": {
+    "prefix": [
+      "xrange",
+      "forx"
+    ],
+    "body": [
+      "for ${1:i} in xrange(${2:10}):",
+      "\t${0:pass}"
+    ],
+    "description": "Lazy loop counter (Python 2)"
+  },
+  "print statement": {
+    "prefix": [
+      "print"
+    ],
+    "body": [
+      "print \"${1:text}\""
+    ],
+    "description": "Python 2 print statement"
+  },
+  "print function import": {
+    "prefix": [
+      "printfn",
+      "future"
+    ],
+    "body": [
+      "from __future__ import print_function"
+    ],
+    "description": "Use print() as a function"
+  },
+  "division import": {
+    "prefix": [
+      "division",
+      "futurediv"
+    ],
+    "body": [
+      "from __future__ import division"
+    ],
+    "description": "True division: 5 / 2 == 2.5"
+  },
+  "def": {
+    "prefix": [
+      "def"
+    ],
+    "body": [
+      "def ${1:name}(${2:args}):",
+      "\t${0:pass}"
+    ],
+    "description": "Function"
+  },
+  "for in": {
+    "prefix": [
+      "for"
+    ],
+    "body": [
+      "for ${1:item} in ${2:items}:",
+      "\t${0:pass}"
+    ],
+    "description": "for loop"
+  },
+  "for range": {
+    "prefix": [
+      "forr",
+      "forrange"
+    ],
+    "body": [
+      "for ${1:i} in range(${2:10}):",
+      "\t${0:pass}"
+    ],
+    "description": "for loop with range"
+  },
+  "while": {
+    "prefix": [
+      "while"
+    ],
+    "body": [
+      "while ${1:condition}:",
+      "\t${0:pass}"
+    ],
+    "description": "while loop"
+  },
+  "if": {
+    "prefix": [
+      "if"
+    ],
+    "body": [
+      "if ${1:condition}:",
+      "\t${0:pass}"
+    ],
+    "description": "if"
+  },
+  "if else": {
+    "prefix": [
+      "ifelse"
+    ],
+    "body": [
+      "if ${1:condition}:",
+      "\t${2:pass}",
+      "else:",
+      "\t${0:pass}"
+    ],
+    "description": "if / else"
+  },
+  "ifmain": {
+    "prefix": [
+      "ifmain",
+      "main"
+    ],
+    "body": [
+      "if __name__ == \"__main__\":",
+      "\t${0:main()}"
+    ],
+    "description": "Script entry point"
+  },
+  "class": {
+    "prefix": [
+      "class"
+    ],
+    "body": [
+      "class ${1:Name}(object):",
+      "\t\"\"\"${2:Description}\"\"\"",
+      "",
+      "\tdef __init__(self${3:, args}):",
+      "\t\t${0:pass}"
+    ],
+    "description": "New-style class (Python 2.7)"
+  },
+  "try except": {
+    "prefix": [
+      "try",
+      "tryexcept"
+    ],
+    "body": [
+      "try:",
+      "\t${1:pass}",
+      "except ${2:ValueError} as ${3:e}:",
+      "\t${0:print e}"
+    ],
+    "description": "try / except (works in 2.6+)"
+  },
+  "open read utf8": {
+    "prefix": [
+      "openutf8",
+      "readfile"
+    ],
+    "body": [
+      "import io",
+      "with io.open(\"${1:file.txt}\", \"r\", encoding=\"utf-8\") as f:",
+      "\t${2:text} = f.read()"
+    ],
+    "description": "Read a UTF-8 (Greek) text file as unicode"
+  },
+  "open write utf8": {
+    "prefix": [
+      "writeutf8",
+      "writefile"
+    ],
+    "body": [
+      "import io",
+      "with io.open(\"${1:file.txt}\", \"w\", encoding=\"utf-8\") as f:",
+      "\tf.write(u\"${2:Γεια σου}\")"
+    ],
+    "description": "Write a UTF-8 (Greek) text file"
+  },
+  "unicode string": {
+    "prefix": [
+      "ustr"
+    ],
+    "body": [
+      "u\"${1:Ελληνικά}\""
+    ],
+    "description": "Unicode string literal"
+  },
+  "dict iteritems": {
+    "prefix": [
+      "iteritems"
+    ],
+    "body": [
+      "for ${1:key}, ${2:value} in ${3:d}.iteritems():",
+      "\t${0:pass}"
+    ],
+    "description": "Iterate a dictionary (Python 2)"
+  },
+  "Greek input demo": {
+    "prefix": [
+      "greekdemo"
+    ],
+    "body": [
+      "# -*- coding: utf-8 -*-",
+      "name = raw_input(\"Πώς σε λένε; \")",
+      "print \"Γεια σου\", name"
+    ],
+    "description": "Complete Greek raw_input example"
+  }
+}
