@@ -11,7 +11,7 @@ Full Python 2.7.16 support for VS Code: real 2.7 diagnostics, Greek/UTF-8 safe r
 
 ## Background
 
-Built as a school project at **Protypo EPAL Katerini** (Informatics / Πληροφορική and Electrical / Ηλεκτρολογία). Our classes use Python 2.7.16 in VS Code, and the default setup works against that:
+Built as a school project at **Protypo EPAL Katerini** (Informatics / Πληροφορική). Our classes use Python 2.7.16 in VS Code, and the default setup works against that:
 
 - Modern Pylance flags valid Python 2.7 syntax such as `print "γεια σου"`, `raw_input()` and `xrange()` as errors.
 - Greek input like `x = input("γεια τι κανεις")` fails: without `# -*- coding: utf-8 -*-` the file raises a non-ASCII `SyntaxError`, and in Python 2 `input()` evaluates what you type, so plain text or Greek crashes it. Windows consoles add encoding problems (`cp65001`).
