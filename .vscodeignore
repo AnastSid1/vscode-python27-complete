@@ -1,0 +1,14 @@
+.vscode/**
+.git/**
+test/**
+tools/**
+*.vsix
+test_all_py27_problems.py
+test_no_header_greek.py
+node_modules/**
+**/*.pyc
+**/__pycache__/**
+.gitignore
+docs/**
+TESTING.md
+*.zip
