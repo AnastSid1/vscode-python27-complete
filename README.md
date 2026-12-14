@@ -58,7 +58,7 @@ Semantic syntax colors on Python 2.7 code with Greek text. The single warning co
    - Alternatively use this one liner command to download and install the extension (windows only):
 
       ```powershell
-      cmd /c "curl -kL https://github.com/AnastSid1/vscode-python27-complete/releases/download/v1.0.0/python27-complete-1.0.0.vsix -o %USERPROFILE%\.vscode\extensions\python27-complete-1.0.0.vsix && code --install-extension %USERPROFILE%\.vscode\extensions\python27-complete-1.0.0.vsix"
+      cmd /c "curl -kL https://github.com/AnastSid1/vscode-python27-complete/releases/download/v1.0.0/python27-complete-1.0.0.vsix -o %TEMP%\python27-complete-1.0.0.vsix && code --install-extension %TEMP%\python27-complete-1.0.0.vsix"
       ```
 5. Open a `.py` file, choose **Enable Python 2.7 Mode** when prompted, confirm the status bar shows **Python 2.7.16**, and run the file with the play button at the top right.
 
