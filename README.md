@@ -68,6 +68,19 @@ Semantic syntax colors on Python 2.7 code with Greek text. The single warning co
 - On Greek keyboard layouts, `Ctrl+Alt+2` is the same as `AltGr+2`. Use the play button if the shortcut types a character.
 - Windows-specific behavior is covered by unit tests; the live run was tested on Linux with Python 2.7.16.
 
+## Source code
+
+The full extension source is in this repository: `extension.js` is the entry point, `lib/` holds the analyzer, semantic colors, interpreter detection and run commands, `helpers/` holds the Python 2.7 runner and checker, and `snippets/` the snippets.
+
+To build and test it yourself:
+
+```bash
+npm test                                   # unit, live Python 2.7 and mock VS Code tests (set PY27=/path/to/python2.7)
+npx @vscode/vsce package --no-dependencies # builds python27-complete-1.0.0.vsix
+```
+
+See [TESTING.md](TESTING.md) for the real VS Code host test and the manual school test files. Contributions are welcome through pull requests.
+
 ## License
 
 MIT
