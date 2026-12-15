@@ -83,7 +83,7 @@ async function selectInterpreterCommand() {
   found.forEach(function (f) {
     items.push({ label: '$(terminal) Python ' + f.version, description: interpreter.display(f), action: 'set', value: interpreter.display(f).indexOf(' ') >= 0 && f.args.length === 0 ? f.cmd : interpreter.display(f) });
   });
-  if (!found.length) items.push({ label: '$(info) No Python 2.7 found automatically', description: 'Install Python 2.7.16 from python.org, or browse for it below', action: 'none' });
+  if (!found.length) items.push({ label: '$(info) No Python 2.7 found automatically', description: 'Install Python 2.7.x (e.g. 2.7.16) from python.org, or browse for it below', action: 'none' });
   items.push({ label: '$(folder-opened) Browse...', description: 'pick python.exe / python2.7', action: 'browse' });
   items.push({ label: '$(edit) Enter path or command...', description: 'for example C:\\Python27\\python.exe or py -2', action: 'enter' });
   const pick = await vscode.window.showQuickPick(items, { placeHolder: 'Select the Python 2.7 interpreter' });
@@ -104,7 +104,7 @@ async function selectInterpreterCommand() {
     const exists = fs.existsSync(value);
     const result = await interpreter.probe(exists ? value : parts[0], exists ? [] : parts.slice(1));
     if (!result.ok) {
-      vscode.window.showErrorMessage('That is not Python 2.7' + (result.version ? ' (found Python ' + result.version + ')' : ' (' + (result.reason || 'could not run it') + ')') + '.');
+      vscode.window.showErrorMessage('That is not Python 2.7 (Python 2.7.x is required)' + (result.version ? ' (found Python ' + result.version + ')' : ' (' + (result.reason || 'could not run it') + ')') + '.');
       return;
     }
   }
