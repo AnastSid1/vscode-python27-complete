@@ -1,11 +1,11 @@
 # Python 2.7 Complete for VS Code
 
-Full Python 2.7.16 support for VS Code: real 2.7 diagnostics, Greek/UTF-8 safe running, and modern semantic colors. Works offline on Windows, macOS and Linux.
+Full Python 2.7.x (tested on 2.7.16) support for VS Code: real 2.7 diagnostics, Greek/UTF-8 safe running, and modern semantic colors. Works offline on Windows, macOS and Linux.
 
 [![Download Extension (.vsix)](https://img.shields.io/badge/Download-python27--complete--1.0.0.vsix-2563EB?style=for-the-badge)](https://github.com/AnastSid1/vscode-python27-complete/releases/latest/download/python27-complete-1.0.0.vsix)
 [All releases](https://github.com/AnastSid1/vscode-python27-complete/releases)
 
-![Python](https://img.shields.io/badge/Python-2.7.16-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-2.7.x-3776AB?logo=python&logoColor=white)
 ![VS Code](https://img.shields.io/badge/VS%20Code-1.60%2B-007ACC?logo=visualstudiocode&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
@@ -42,7 +42,7 @@ Semantic syntax colors on Python 2.7 code with Greek text. The single warning co
 
 ## Installation
 
-1. Install Python 2.7.16 if it is not already installed. On Windows, run in PowerShell:
+1. Install Python 2.7.x (any 2.7 release works; tested on 2.7.16) if it is not already installed. On Windows, run in PowerShell:
 
    ```powershell
    Invoke-WebRequest -Uri "https://www.python.org/ftp/python/2.7.16/python-2.7.16.amd64.msi" -OutFile "$env:TEMP\py27.msi"; msiexec /i "$env:TEMP\py27.msi" /qb ADDLOCAL=ALL
@@ -61,7 +61,7 @@ Semantic syntax colors on Python 2.7 code with Greek text. The single warning co
       cmd /c "curl -L https://github.com/AnastSid1/vscode-python27-complete/releases/download/v1.0.0/python27-complete-1.0.0.vsix -o %TEMP%\python27-complete-1.0.0.vsix && code --install-extension %TEMP%\python27-complete-1.0.0.vsix"
       ```
 
-4. Open a `.py` file, choose **Enable Python 2.7 Mode** when prompted, confirm the status bar shows **Python 2.7.16**, and run the file with the play button at the top right.
+4. Open a `.py` file, choose **Enable Python 2.7 Mode** when prompted, confirm the status bar shows your Python 2.7 version (for example **Python 2.7.16**), and run the file with the play button at the top right.
 
 ## Notes
 
