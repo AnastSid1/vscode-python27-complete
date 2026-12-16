@@ -44,7 +44,7 @@ test('package.json commands all have registered handlers and vice versa', async 
 
 test('diagnostics: Greek file without header (analyzer + real Python 2.7 check, no duplicates)', async () => {
   const text = '#!/usr/bin/env python\nprint "Γεια σου κόσμε"\nname = input("Όνομα: ")\nprint(1, 2)\nx = 5 / 2\ndef f(:\n';
-  const { vscode, doc } = await setup(text);
+  const { vscode, doc, pyPath } = await setup(text);
   vscode.fire('open', doc);
   await sleep(1200);
   const ds = vscode.languages.collections[0].get(doc.uri);
@@ -53,10 +53,12 @@ test('diagnostics: Greek file without header (analyzer + real Python 2.7 check, 
   assert.ok(!codes.includes('PY27-INPUT'));
   assert.ok(codes.includes('PY27-PRINT-TUPLE'));
   assert.ok(codes.includes('PY27-INTDIV'));
-  assert.ok(codes.includes('PY27-SYNTAX'), 'real Python 2.7 syntax error: ' + codes.join());
-  const syn = ds.find((d) => d.code === 'PY27-SYNTAX');
-  assert.strictEqual(syn.range.start.line, 5);
-  assert.strictEqual(syn.severity, 0);
+  if (pyPath) {
+    assert.ok(codes.includes('PY27-SYNTAX'), 'real Python 2.7 syntax error: ' + codes.join());
+    const syn = ds.find((d) => d.code === 'PY27-SYNTAX');
+    assert.strictEqual(syn.range.start.line, 5);
+    assert.strictEqual(syn.severity, 0);
+  }
   assert.ok(ds.every((d) => d.source === 'Python 2.7'));
 });
 
@@ -101,7 +103,8 @@ test('Run File builds a bash command that really runs the Greek test file', asyn
   assert.strictEqual(term.options.name, 'Python 2.7');
   assert.strictEqual(term.options.cwd, root);
   const cmd = term.sent[0];
-  assert.match(cmd, /^PYTHONIOENCODING=utf-8 /);
+  assert.match(cmd, /^env -u PYTHONSTARTUP PYTHONIOENCODING=utf-8 /);
+  assert.strictEqual(term.options.env.PYTHONSTARTUP, null);
   const r = cp.spawnSync('bash', ['-c', cmd], { input: 'Μαρία\n', encoding: 'utf8' });
   assert.strictEqual(r.status, 0, r.stderr);
   assert.match(r.stdout, /Γεια Μαρία/);
@@ -124,6 +127,17 @@ test('enable / restore Python 2.7 mode edits settings and remembers old values',
   await vscode.commands.registered['python27.restoreLanguageServer']();
   assert.strictEqual(vscode.settings['python.languageServer'], undefined);
   assert.strictEqual(vscode.settings['python.linting.enabled'], undefined);
+});
+
+test('disabling the extension restores Python 2.7 mode settings', async () => {
+  const { vscode, ext, ctx } = await setup('x = 1\n', { 'python.linting.enabled': true });
+  await vscode.commands.registered['python27.enableMode']();
+  assert.strictEqual(vscode.settings['python.languageServer'], 'None');
+  assert.ok(ctx.globalState.get('python27.modeBackup'));
+  await ext.deactivate();
+  assert.strictEqual(vscode.settings['python.languageServer'], undefined);
+  assert.strictEqual(vscode.settings['python.linting.enabled'], undefined);
+  assert.strictEqual(ctx.globalState.get('python27.modeBackup'), undefined);
 });
 
 test('completion and hover providers', async () => {
