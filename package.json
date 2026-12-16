@@ -2,7 +2,7 @@
   "name": "python27-complete",
   "displayName": "Python 2.7 Complete (Greek / UTF-8)",
   "description": "Full Python 2.7.x (tested on 2.7.16) support for school: real 2.7 syntax checking, Greek-safe Run button, UTF-8 header quick fixes, safe input(), autocomplete and snippets. Works offline on Windows, macOS and Linux.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "Anastasis",
   "license": "MIT",
   "icon": "images/icon.png",

@@ -348,12 +348,9 @@ async function enableModeCommand(silent) {
   }
 }
 
-async function restoreModeCommand() {
-  const backup = context.globalState.get('python27.modeBackup');
-  if (!backup || !Object.keys(backup.entries).length) {
-    vscode.window.showInformationMessage('Nothing to restore: Python 2.7 mode was not enabled by this extension.');
-    return;
-  }
+async function restoreModeSettings() {
+  const backup = context && context.globalState.get('python27.modeBackup');
+  if (!backup || !backup.entries || !Object.keys(backup.entries).length) return false;
   for (const id of Object.keys(backup.entries)) {
     const entry = backup.entries[id];
     const dot = id.indexOf('.');
@@ -361,6 +358,15 @@ async function restoreModeCommand() {
     try { await conf.update(id.slice(dot + 1), entry.had ? entry.value : undefined, entry.target); } catch (e) { log('Could not restore ' + id + ': ' + e); }
   }
   await context.globalState.update('python27.modeBackup', undefined);
+  return true;
+}
+
+async function restoreModeCommand() {
+  const restored = await restoreModeSettings();
+  if (!restored) {
+    vscode.window.showInformationMessage('Nothing to restore: Python 2.7 mode was not enabled by this extension.');
+    return;
+  }
   const choice = await vscode.window.showInformationMessage('Default Python language server restored.', 'Reload Window');
   if (choice === 'Reload Window') vscode.commands.executeCommand('workbench.action.reloadWindow');
 }
@@ -411,7 +417,9 @@ async function runFileCommand(resource) {
   if (runTerminal) { try { runTerminal.dispose(); } catch (e) { /* ignore */ } }
   runTerminal = vscode.window.createTerminal({
     name: 'Python 2.7', cwd: cwd,
-    env: { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' }
+    // null removes a variable. PYTHONSTARTUP is the Python extension's pythonrc.py,
+    // which is Python 3 and crashes Python 2.7 into a REPL. (#9)
+    env: { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1', PYTHONSTARTUP: null }
   });
   runTerminal.show(false);
   runTerminal.sendText(command, true);
@@ -494,6 +502,9 @@ function activate(ctx) {
 
 function deactivate() {
   running.forEach(function (child) { try { child.kill(); } catch (e) { /* ignore */ } });
+  // Disabling or uninstalling the extension removes the Restore command, so put
+  // the Python language server and linters back before the host unloads us. (#9)
+  return restoreModeSettings();
 }
 
 module.exports = { activate, deactivate };

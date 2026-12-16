@@ -17,21 +17,21 @@ test('shell kinds', () => {
 
 test('PowerShell command', () => {
   const c = buildRunCommand(Object.assign({ kind: 'powershell', platform: 'win32' }, base));
-  assert.strictEqual(c, "chcp 65001 > $null; $env:PYTHONIOENCODING='utf-8'; & 'C:\\Python27\\python.exe' 'C:\\ext\\helpers\\py27_runner.py' 'C:\\Users\\me\\γεια.py'");
+  assert.strictEqual(c, "chcp 65001 > $null; Remove-Item Env:PYTHONSTARTUP -ErrorAction SilentlyContinue; $env:PYTHONIOENCODING='utf-8'; & 'C:\\Python27\\python.exe' 'C:\\ext\\helpers\\py27_runner.py' 'C:\\Users\\me\\γεια.py'");
 });
 
 test('cmd command', () => {
   const c = buildRunCommand(Object.assign({ kind: 'cmd', platform: 'win32' }, base));
-  assert.strictEqual(c, 'chcp 65001 > nul && set PYTHONIOENCODING=utf-8 && "C:\\Python27\\python.exe" "C:\\ext\\helpers\\py27_runner.py" "C:\\Users\\me\\γεια.py"');
+  assert.strictEqual(c, 'chcp 65001 > nul && set PYTHONSTARTUP= && set PYTHONIOENCODING=utf-8 && "C:\\Python27\\python.exe" "C:\\ext\\helpers\\py27_runner.py" "C:\\Users\\me\\γεια.py"');
 });
 
 test('zsh/bash command on macOS and Linux', () => {
   const mac = buildRunCommand({ kind: 'posix', platform: 'darwin', python: { cmd: '/usr/local/bin/python2.7', args: [] }, runner: '/ext/helpers/py27_runner.py', script: "/Users/me/it's.py" });
-  assert.strictEqual(mac, "PYTHONIOENCODING=utf-8 LC_ALL=en_US.UTF-8 '/usr/local/bin/python2.7' '/ext/helpers/py27_runner.py' '/Users/me/it'\\''s.py'");
+  assert.strictEqual(mac, "env -u PYTHONSTARTUP PYTHONIOENCODING=utf-8 LC_ALL=en_US.UTF-8 '/usr/local/bin/python2.7' '/ext/helpers/py27_runner.py' '/Users/me/it'\\''s.py'");
   const lin = buildRunCommand({ kind: 'posix', platform: 'linux', python: { cmd: 'python2.7', args: [] }, runner: '/r.py', script: '/s.py' });
-  assert.strictEqual(lin, "PYTHONIOENCODING=utf-8 'python2.7' '/r.py' '/s.py'");
+  assert.strictEqual(lin, "env -u PYTHONSTARTUP PYTHONIOENCODING=utf-8 'python2.7' '/r.py' '/s.py'");
   const fish = buildRunCommand({ kind: 'fish', platform: 'linux', python: { cmd: 'python2.7', args: [] }, runner: '/r.py', script: '/s.py' });
-  assert.ok(fish.startsWith('env PYTHONIOENCODING=utf-8 '));
+  assert.ok(fish.startsWith('env -u PYTHONSTARTUP PYTHONIOENCODING=utf-8 '));
 });
 
 test('py launcher + flags + args', () => {
